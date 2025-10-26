@@ -7,6 +7,7 @@ from alembic import context
 
 from app.db.base import Base
 from app.entities.item import Item
+from app.entities.user import User
 from app.entities.user_role import UserRole
 from app.entities.dataset import Dataset
 from app.entities.file import File

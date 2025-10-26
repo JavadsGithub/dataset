@@ -1,9 +1,9 @@
 services:
   db:
-    image: postgres:15
+    image: postgres:16
     restart: always
     ports:
-      - "5432:5432"
+      - "5433:5433"
     volumes:
       - postgres_data:/var/lib/postgresql/data # Add volume for data persistence
     healthcheck: # <-- NEW
@@ -18,7 +18,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql+asyncpg://postgres:password@db:5432/dataset
+      DATABASE_URL: postgresql+asyncpg://postgres:secret@db:5433/dataset
       SECRET_KEY: F6PoOg1LnGIPOvpiuwwITeFVPrjRBp7UldDkr1qQREI=
     ports:
       - "8000:8000" # Fixed port mapping
